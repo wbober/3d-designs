@@ -47,6 +47,7 @@ Two-part PETG clamp for a 22.2 mm handlebar, with a T-slot that takes the T-rail
 ## Status / to do
 
 - The upper half has been printed and fits. The first version had 1.0 mm lips and needed sanding, so they are now 0.8 mm.
-- Not tested yet: the mirrored lower half and the 0.8 mm lips.
+- The mirrored lower half (printed on its side) has been printed and works.
+- Not tested yet: an upper half with the 0.8 mm lips.
 - Planned: a spring lock tab with a notch, like the original mount. This needs measurements of the notch on the lamp.
 - The SCAD file has not been rendered in OpenSCAD yet. The STLs come from `tools/build_stl.py`.
