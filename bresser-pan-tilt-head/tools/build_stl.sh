@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Export every printable part to stl/. Needs OpenSCAD + BOSL2 on OPENSCADPATH.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+for p in base gear_plate pinion arm cradle sector worm tilt_bracket worm_post spacer axle_tube; do
+  echo "-> $p"
+  openscad -D "part=\"$p\"" -o "stl/$p.stl" scad/pan_tilt.scad
+done
