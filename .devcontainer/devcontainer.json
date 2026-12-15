@@ -6,6 +6,16 @@
   },
   "workspaceFolder": "/workspaces/3d-designs",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/3d-designs,type=bind",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "mounts": [
+    "source=claude-code-config-${devcontainerId},target=/home/vscode/.claude,type=volume"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude"
+  },
   "postCreateCommand": "git submodule update --init --recursive",
   "customizations": {
     "vscode": {
