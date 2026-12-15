@@ -17,10 +17,10 @@ jobs:
       - name: Toolchain
         run: ./setup.sh
       - name: Build all projects
-        run: tools/build.sh all
+        run: tools/run tools/build.sh all
       - name: Printability check (report only)
         run: |
           for d in */stl; do
             echo "### ${d%/stl}" >> "$GITHUB_STEP_SUMMARY"
-            python3 tools/check_stl.py "$d"/*.stl | tee -a "$GITHUB_STEP_SUMMARY" || true
+            tools/run tools/check_stl.py "$d"/*.stl | tee -a "$GITHUB_STEP_SUMMARY" || true
           done

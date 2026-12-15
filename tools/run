@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Run a command with the repo's toolchain: OpenSCAD, pinned BOSL2, Python mesh tools.
+#
+#   tools/run <command> [args...]
+#   tools/run tools/build.sh bresser-pan-tilt-head
+#   tools/run tools/check_stl.py bresser-pan-tilt-head/stl/*.stl
+#   tools/run openscad -D 'part="base"' -o bresser-pan-tilt-head/stl/base.stl bresser-pan-tilt-head/scad/pan_tilt.scad
+#   tools/run bash                      # interactive shell inside the toolchain
+#
+# If OpenSCAD and the Python tools are installed here (dev container, cloud session, CI),
+# the command runs directly. Otherwise it runs inside the dev container image with Docker,
+# with the repo mounted, so your machine needs only Docker and git.
+# The image is built on first use and rebuilt when .devcontainer/Dockerfile or requirements.txt change.
+#
+# TOOLS_RUN=docker forces Docker, TOOLS_RUN=native forces running directly.
+set -euo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+[ $# -ge 1 ] || { sed -n '2,15p' "$0" | sed 's/^# \{0,1\}//'; exit 2; }
+
+# Pinned libraries come from git submodules; fetch them if this clone doesn't have them yet.
+if [ ! -e "$ROOT/lib/BOSL2/std.scad" ]; then
+  git -C "$ROOT" submodule update --init --recursive >&2
+fi
+
+have_native() {
+  command -v openscad >/dev/null 2>&1 &&
+  python3 -c "import trimesh, shapely, scipy, manifold3d" >/dev/null 2>&1
+}
+
+mode="${TOOLS_RUN:-auto}"
+if [ "$mode" = native ] || { [ "$mode" = auto ] && have_native; }; then
+  # shellcheck source=env.sh
+  source "$ROOT/tools/env.sh"
+  exec "$@"
+fi
+
+# --- Docker path ---------------------------------------------------------
+command -v docker >/dev/null 2>&1 || {
+  echo "tools/run: OpenSCAD isn't installed and Docker isn't available." >&2
+  echo "Install Docker Desktop, OrbStack or Colima (or run ./setup.sh on Debian/Ubuntu)." >&2
+  exit 127; }
+# The repo is bind-mounted, so Docker has to run on this machine. A remote daemon
+# (DOCKER_HOST=ssh://homelab, or a remote docker context) would mount ITS folders, not these files.
+endpoint="${DOCKER_HOST:-$(docker context inspect --format '{{.Endpoints.docker.Host}}' 2>/dev/null || true)}"
+case "$endpoint" in
+  ssh://*|tcp://*)
+    echo "tools/run: Docker points at a remote machine ($endpoint), which can't see this folder." >&2
+    echo "Run Claude Code / tools/run on that machine instead (e.g. Claude desktop app SSH session)," >&2
+    echo "or set TOOLS_RUN_ALLOW_REMOTE=1 if that daemon really shares this path." >&2
+    [ "${TOOLS_RUN_ALLOW_REMOTE:-0}" = 1 ] || exit 1 ;;
+esac
+
+docker info >/dev/null 2>&1 || {
+  echo "tools/run: Docker is installed but not running. Start Docker Desktop / OrbStack / Colima." >&2
+  exit 1; }
+
+# Image tag follows the recipe, so a changed Dockerfile or requirements.txt triggers a rebuild.
+hash=$(cat "$ROOT/.devcontainer/Dockerfile" "$ROOT/requirements.txt" | { sha256sum 2>/dev/null || shasum -a 256; } | cut -c1-12)
+image="3d-designs-tools:$hash"
+if ! docker image inspect "$image" >/dev/null 2>&1; then
+  echo "tools/run: building toolchain image $image (first run only, a few minutes)..." >&2
+  docker build -q -f "$ROOT/.devcontainer/Dockerfile" -t "$image" "$ROOT" >&2
+fi
+
+# Keep the caller's working directory (relative to the repo) inside the container.
+case "$PWD/" in
+  "$ROOT"/*) rel="${PWD#"$ROOT"}" ;;
+  *) rel="" ;;
+esac
+tty=(); [ -t 0 ] && [ -t 1 ] && tty=(-t)
+
+exec docker run --rm -i "${tty[@]}" \
+  --user "$(id -u):$(id -g)" -e HOME=/tmp \
+  -v "$ROOT":/workspaces/3d-designs \
+  -w "/workspaces/3d-designs$rel" \
+  "$image" \
+  bash -c 'source /workspaces/3d-designs/tools/env.sh && exec "$@"' tools-run "$@"

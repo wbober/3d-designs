@@ -29,24 +29,39 @@ tools/              shared scripts (below)
 ```
 
 ## Environment
-- Dev container: `.devcontainer/` (OpenSCAD 2021.01 CLI, xvfb, Python mesh tools). BOSL2 comes from `lib/`, not the image.
-- Without Docker (cloud agent sessions, CI): run `./setup.sh` once.
-- Then `source tools/env.sh` in every shell. It sets `OPENSCADPATH` to `lib/` so `include <BOSL2/...>` resolves to the pinned copy.
+**Always run toolchain commands through `tools/run`** (OpenSCAD, `tools/build.sh`, `tools/check_stl.py`, `tools/render.sh`, Python that imports trimesh/manifold3d):
+- If OpenSCAD and the Python tools are installed (dev container, cloud session, CI), `tools/run` runs the command directly.
+- Otherwise it runs it inside the dev container image with Docker and the repo mounted. The image builds on first use (a few minutes) and rebuilds when `.devcontainer/Dockerfile` or `requirements.txt` change.
+- File reading, editing and git stay on the host. Don't use `tools/run` for those.
+- Each `tools/run` call is a fresh container. Write outputs inside the repo, not `/tmp`, or they vanish.
+- The SessionStart hook (`.claude/settings.json` → `tools/session_start.sh`) fetches the BOSL2 submodule and reports which mode applies.
+
+Setups:
+| Where | Toolchain from |
+|---|---|
+| Claude desktop app or terminal on the owner's Mac | Docker via `tools/run` (OrbStack / Docker Desktop) |
+| Claude desktop app SSH session to the owner's homelab | Docker on the homelab via `tools/run` |
+| VS Code dev container (Claude Code installed in it) | The container itself |
+| Claude Code cloud session | `setup-cloud.sh` as the environment's setup script (cached); the hook installs it if missing |
+| CI | `setup.sh` |
+
+`tools/env.sh` sets `OPENSCADPATH` to `lib/`, so `include <BOSL2/...>` resolves to the pinned copy; `tools/run` sources it for you.
 
 ## Commands
 ```sh
-tools/build.sh <project>            # rebuild one project's STLs (or: tools/build.sh all)
-tools/check_stl.py <project>/stl/*.stl   # watertight, on bed, fits A1, support-free, grams
-tools/render.sh <file.scad> out.png -D 'part="assembly"' --camera=x,y,z,rx,ry,rz,dist
-openscad -D 'part="base"' -o <project>/stl/base.stl <project>/scad/<file>.scad   # one part
+tools/run tools/build.sh <project>                 # rebuild one project's STLs (or: all)
+tools/run tools/check_stl.py <project>/stl/*.stl   # watertight, on bed, fits A1, support-free, grams
+tools/run tools/render.sh <file.scad> <project>/images/out.png -D 'part="assembly"' --camera=x,y,z,rx,ry,rz,dist
+tools/run openscad -D 'part="base"' -o <project>/stl/base.stl <project>/scad/<file>.scad   # one part
+tools/run bash                                     # shell with the toolchain
 ```
 - `check_stl.py` flags any layer area over 1 mm² that isn't sitting on the layer below. Short horizontal holes and bridges show up as a few mm². Judge them, and record known flags in `PROJECT.md`, rather than chasing zero.
 - Collisions between parts: intersect them in a scratch SCAD (`intersection() { a(); b(); }`), export, and check the result is empty or has zero volume.
-- PNG renders need a display; `tools/env.sh` sets `$OPENSCAD_PNG` to an `xvfb-run` wrapper when headless.
+- PNG renders need a display; `tools/env.sh` picks an `xvfb-run` wrapper (`$OPENSCAD_PNG`) when headless.
 
 ## Definition of done for a design change
-1. Edit the SCAD, then `tools/build.sh <project>`.
-2. `tools/check_stl.py` on the changed STLs; check collisions if parts move against each other.
+1. Edit the SCAD, then `tools/run tools/build.sh <project>`.
+2. `tools/run tools/check_stl.py` on the changed STLs; check collisions if parts move against each other.
 3. Re-render any README image that no longer matches.
 4. Update `PROJECT.md` (what changed, why, what's still unverified) and the README BOM if hardware changed.
 5. Commit only that project's files. Don't commit STLs or images of other projects that a full rebuild happened to rewrite.
