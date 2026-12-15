@@ -294,7 +294,7 @@ module assembly() {
 
 // --- print-oriented parts ---
 if (part=="assembly") assembly();
-else if (part=="base") base();
+else if (part=="base") translate([0,0,base_h]) base();   // floor on the bed
 else if (part=="gear_plate") translate([0,0,-zp0]) gear_plate();
 else if (part=="pinion") pinion();
 else if (part=="arm") rotate([90,0,0]) translate([0,-arm_in,0]) arm();      // inner face down, print 2

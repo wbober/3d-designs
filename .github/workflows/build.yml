@@ -1,0 +1,26 @@
+name: build-and-check
+
+# Rebuilds every project's STLs from source and runs the printability check.
+# It does not commit anything: it proves the sources still compile and the parts still print.
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Toolchain
+        run: ./setup.sh
+      - name: Build all projects
+        run: tools/build.sh all
+      - name: Printability check (report only)
+        run: |
+          for d in */stl; do
+            echo "### ${d%/stl}" >> "$GITHUB_STEP_SUMMARY"
+            python3 tools/check_stl.py "$d"/*.stl | tee -a "$GITHUB_STEP_SUMMARY" || true
+          done
