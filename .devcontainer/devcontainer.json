@@ -1,0 +1,18 @@
+{
+  "name": "3d-designs",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": ".."
+  },
+  "workspaceFolder": "/workspaces/3d-designs",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspaces/3d-designs,type=bind",
+  "postCreateCommand": "git submodule update --init --recursive",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "Leathong.openscad-language-support",
+        "ms-python.python"
+      ]
+    }
+  }
+}

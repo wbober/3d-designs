@@ -1,0 +1,8 @@
+# Python tools used by tools/ and per-project build scripts
+numpy
+trimesh
+shapely
+manifold3d
+matplotlib
+pillow
+networkx
