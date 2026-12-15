@@ -6,3 +6,4 @@ manifold3d
 matplotlib
 pillow
 networkx
+scipy
