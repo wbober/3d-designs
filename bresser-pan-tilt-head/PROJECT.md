@@ -42,7 +42,16 @@ Fixed: `base.stl` was exported 30 mm below the bed (z = −30); now on the bed.
 3. First print: check pinion mesh, worm mesh, D-bore grip on the shafts, axle-stack clamping.
 4. Software is untested on hardware: verify directions (`PAN_INVERT`, `TILT_INVERT`) and `STEP_DELAY` under load.
 
-## 7. Design history
+## 7. Fasteners (revised 2026-12-16 to the owner's stock)
+All M3 now comes from the owner's two kits: carbon-steel hex socket button head M2–M5 × 8/12/16/20 + nuts + washers, and cross pan-head self-tapping M2–M3 (M3 × 6/8/10/12/14). No SCAD change; screws chosen to fit the existing holes.
+- Susan top plate → gear plate: M3 × 10 was too long (blind pilot is 6 mm, 2 mm skin; with ~1.5 mm plate + washer it would pierce the gear-plate top). Now M3 × 6.
+- Tilt bracket and worm post (4 mm feet): M3 × 10 reached the bottom of the 6 mm pilot. Now M3 × 8.
+- Tilt motor → bracket: BOM said M3 × 8 + nut, but the bracket holes are 2.6 mm pilots. Now M3 × 6 self-tapping, no nut. If it strips in the 3 mm wall, open the holes to 3.4 and use M3 × 8 button head + nut (check the nuts clear the sector first).
+- Unchanged: susan bottom plate, arms, pan motor (M3 × 10 self-tapping); sector bolts (M3 × 20 button head + nut).
+- Assumption: lazy-susan plate steel ~1 mm thick (not measured).
+- Still to buy: M8 rod, nylocs and washers; 1/4"-20 nut and camera screw; 608 bearings.
+
+## 8. Design history
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
 - Pi standoffs removed from the base (`pi_in_base = false`) when the owner chose to keep the Pi on the scope; the 30 cm CSI ribbon was dropped from the BOM.
 - Lazy susan first guessed at 100 mm / 86 mm spacing, replaced by measurements; pilot holes became 1.5 mm radial slots to absorb measuring error.
