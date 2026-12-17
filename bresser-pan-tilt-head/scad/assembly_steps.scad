@@ -4,6 +4,7 @@
 // Render with -D 'part="none"' -D tilt_view=0 -D pan_view=0 (see tools/build_steps.sh)
 include <pan_tilt.scad>
 step = 9;
+ghost = false;   // true: draw the gear plate see-through (close-up of the screws under it)
 
 function c(n, normal) = (step == n) ? "darkorange" : normal;
 module new(n, normal) { color(c(n, normal)) children(); }
@@ -12,6 +13,8 @@ module susan_plate() {
   difference() {
     translate([-susan_size/2,-susan_size/2,0]) cube([susan_size,susan_size,susan_t]);
     translate([0,0,-1]) cylinder(d=60,h=10);
+    for (a=[45:90:359]) rotate(a) translate([hole_r,0,-1]) { cylinder(d=susan_hole_d, h=susan_t+2, $fn=24);                       // bottom-plate hole
+      translate([0,0,1.6]) cylinder(d=9, h=susan_t, $fn=32); }               // open space above it (schematic)
   }
 }
 module pan_motor() { rotate(pm_ang) translate([pan_cd,0,pan_pad_top()+m_body_h]) motor_dummy(); }
@@ -81,7 +84,7 @@ module scene() {
     color("lightgray") base(); color("gold") pan_motor(); color("seagreen") pinion_placed();
     hw_nut(); hw_pan_motor(); hw_susan_top(); hw_susan_bot();
     new(4,"silver") susan_plate();
-    new(4,"mediumaquamarine") gear_plate();
+    if (ghost) color("mediumaquamarine",0.25) gear_plate(); else new(4,"mediumaquamarine") gear_plate();
   }
   if (step >= 5) {
     hw_fork();

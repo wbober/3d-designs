@@ -16,6 +16,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 
 ## 3. Gear plate on the lazy susan
 ![step 3](images/steps/step3.png)
+![step 3 close-up: screw and washer](images/steps/step3_zoom.png)
 - Work upside down: gear plate teeth-side down, susan on top.
 - Screw the susan's top plate to the gear plate, 4 × M3 × 10 (+ washer) into the pilot holes on the X/Y axes.
 
@@ -37,6 +38,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 
 ## 7. Cradle and axle
 ![step 7](images/steps/step7.png)
+![step 7 close-up: nyloc nut, washer, bearing and sector bolts](images/steps/step7_zoom.png)
 - Bolt the sector inside the −y cheek (M3 × 20 + nuts).
 - Feed the M8 rod through: arm, spacer, cheek, sector, axle tube, cheek, spacer, arm.
 - Tighten the nylocs only until play is gone. The stack clamps the bearing inner races, so the cradle turns with the rod.
