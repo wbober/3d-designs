@@ -38,6 +38,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 
 ## 7. Cradle and axle
 ![step 7](images/steps/step7.png)
+![axle stack cross-section](images/axle_stack.png)
 ![step 7 close-up: nyloc nut, washer, bearing and sector bolts](images/steps/step7_zoom.png)
 - Bolt the sector inside the −y cheek (M3 × 20 + nuts).
 - Feed the M8 rod through: arm, spacer, cheek, sector, axle tube, cheek, spacer, arm.
