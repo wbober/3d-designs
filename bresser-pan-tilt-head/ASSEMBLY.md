@@ -1,6 +1,6 @@
 # Assembly guide
 
-Orange in each picture = the part(s) added in that step. Renders are schematic: bearings, screws and nuts aren't modelled, and the cable in step 9 is a rough route. All screws are M3 self-tapping unless stated. Nothing has been printed yet, so treat fits as untested.
+Orange in each picture = the part(s) added in that step. Renders are schematic: bearings, screws, washers and nuts are simple shapes without threads (light blue = hardware, orange = added in this step), and the cable in step 9 is a rough route. Screw heads and positions follow the SCAD holes; head styles and the lazy susan's own plate thickness are assumptions. All screws are M3 self-tapping unless stated. Nothing has been printed yet, so treat fits as untested.
 
 **You need:** all printed parts and bought parts from the [README](README.md), a 2.5 mm hex or Phillips driver for M3, a 13 mm spanner for the M8 nylocs.
 

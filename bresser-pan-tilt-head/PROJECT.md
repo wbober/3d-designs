@@ -43,7 +43,7 @@ Fixed: `base.stl` was exported 30 mm below the bed (z = −30); now on the bed.
 4. Software is untested on hardware: verify directions (`PAN_INVERT`, `TILT_INVERT`) and `STEP_DELAY` under load.
 
 ## 6b. Docs added
-- `ASSEMBLY.md` + `images/steps/step1-9.png` (rendered by `tools/build_steps.sh` from `scad/assembly_steps.scad`, which includes `pan_tilt.scad` unchanged). Bearings/screws not modelled; step 9 cable is a schematic route. Guide text is unverified against a real build.
+- `ASSEMBLY.md` + `images/steps/step1-9.png` (rendered by `tools/build_steps.sh` from `scad/assembly_steps.scad`, which includes `pan_tilt.scad` unchanged). Hardware (608s, M3 screws/nuts, M8 washers + nylocs, 1/4" camera screw, tripod nut) is drawn schematically in the step renders only, not in `pan_tilt.scad`; screw heights and susan plate thickness are assumptions; step 9 cable is a schematic route. Guide text is unverified against a real build.
 
 ## 7. Design history
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
