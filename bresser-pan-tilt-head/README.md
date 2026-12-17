@@ -75,6 +75,8 @@ Filament: ~370 g PETG.
 
 ## Assembly
 
+Illustrated step-by-step version: [ASSEMBLY.md](ASSEMBLY.md).
+
 1. **Base:** drop the 1/4"-20 nut into the hex pocket in the centre boss. Tape both ULN2003 boards to the floor.
 2. **Pan motor:** set it on the wing, shaft up, and screw the tabs to the standoffs. Press the pinion onto the shaft and route the cable through the wall hole.
 3. **Gear plate + lazy susan:** with the susan upside down, screw its top plate to the underside of the gear plate (4× M3, holes on the X/Y axes).

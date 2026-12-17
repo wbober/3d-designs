@@ -42,6 +42,9 @@ Fixed: `base.stl` was exported 30 mm below the bed (z = −30); now on the bed.
 3. First print: check pinion mesh, worm mesh, D-bore grip on the shafts, axle-stack clamping.
 4. Software is untested on hardware: verify directions (`PAN_INVERT`, `TILT_INVERT`) and `STEP_DELAY` under load.
 
+## 6b. Docs added
+- `ASSEMBLY.md` + `images/steps/step1-9.png` (rendered by `tools/build_steps.sh` from `scad/assembly_steps.scad`, which includes `pan_tilt.scad` unchanged). Bearings/screws not modelled; step 9 cable is a schematic route. Guide text is unverified against a real build.
+
 ## 7. Design history
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
 - Pi standoffs removed from the base (`pi_in_base = false`) when the owner chose to keep the Pi on the scope; the 30 cm CSI ribbon was dropped from the BOM.
