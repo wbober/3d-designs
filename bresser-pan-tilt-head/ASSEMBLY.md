@@ -18,7 +18,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 ![step 3](images/steps/step3.png)
 ![step 3 close-up: screw and washer](images/steps/step3_zoom.png)
 - Work upside down: gear plate teeth-side down, susan on top.
-- Screw the susan's top plate to the gear plate, 4 × M3 × 10 (+ washer) into the pilot holes on the X/Y axes.
+- Screw the susan's top plate to the gear plate, 4 × M3 × **8** (+ washer) into the pilot holes on the X/Y axes. Don't use M3 × 10 here: it pokes through the gear plate.
 
 ## 4. Susan onto the base
 ![step 4](images/steps/step4.png)

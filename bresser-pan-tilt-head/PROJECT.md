@@ -20,6 +20,9 @@ Motorised pan-tilt head for Wojciech's Bresser scope. Status: **designed and che
 | Hole spacing on one plate, across outer edges | 86.4 mm | `susan_hole_edge` |
 | Hole diameter | 4 mm | `susan_hole_d` → centre spacing 82.4 mm |
 
+## 3b. Test-fit feedback (owner)
+- Susan top plate → gear plate: **M3 × 8**, not M3 × 10 (10 mm screws went slightly through). The pilot is 6 mm deep with a 2 mm skin (`gp_t-2`), and the susan plate thickness is still unmeasured; consider a shallower pilot or measuring the plate.
+
 ## 4. Assumptions (not measured yet)
 - Lazy susan total thickness **8 mm** (`susan_t`). 7–9 mm works; outside that the pinion/ring-gear height needs checking.
 - 28BYJ-48 dimensions are typical datasheet values (body Ø28, shaft offset 8, tab spacing 35, D-shaft 5 × 3).
