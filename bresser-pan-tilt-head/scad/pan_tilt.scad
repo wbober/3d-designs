@@ -190,6 +190,7 @@ module cradle() {
 }
 
 // ================= WORM WHEEL SECTOR (print flat) =================
+hub_cut = saddle_z - 1;   // hub flat 1 mm below the saddle underside (r16 hub would reach +16 and hit the saddle)
 module sector() {
   difference() {
     translate([0,sector_y,za]) rotate([90,0,0]) intersection() {
@@ -201,6 +202,8 @@ module sector() {
         rotate(-90) linear_extrude(10, center=true) polygon([[0,0], for (a=[-42:6:42]) 40*[cos(a),sin(a)]]);
         cylinder(r=16, h=10, center=true);
       }
+      // hub cut flat at hub_cut above the axle so it clears the saddle underside (saddle_z = 12)
+      translate([-50, -50, -10]) cube([100, 50 + hub_cut, 20]);
     }
     translate([0,-60,za]) rotate([-90,0,0]) cylinder(d=8.4, h=120);
     for (x=[-10,10]) translate([x,-60,za]) rotate([-90,0,0]) cylinder(d=3.4, h=120);

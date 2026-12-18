@@ -49,6 +49,7 @@ Fixed: `base.stl` was exported 30 mm below the bed (z = −30); now on the bed.
 - `ASSEMBLY.md` + `images/steps/step1-9.png` (rendered by `tools/build_steps.sh` from `scad/assembly_steps.scad`, which includes `pan_tilt.scad` unchanged). Hardware (608s, M3 screws/nuts, M8 washers + nylocs, 1/4" camera screw, tripod nut) is drawn schematically in the step renders only, not in `pan_tilt.scad`; screw heights and susan plate thickness are assumptions; step 9 cable is a schematic route. Guide text is unverified against a real build.
 
 ## 7. Design history
+- Sector hub cut flat 11 mm above the axle (`hub_cut = saddle_z - 1`): the Ø32 hub reached +16 mm and overlapped the cradle saddle (underside +12 mm) by about 346 mm³ at every tilt angle. After the cut: cradle ∩ sector = 0 at −30/0/+30°. Still open: sector ∩ worm shows about 25 mm³ at the wheel's lowest teeth (z ≈ 58–61); likely tolerance or helical-mesh artefact, judge on the first print (backlash 0.15).
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
 - Pi standoffs removed from the base (`pi_in_base = false`) when the owner chose to keep the Pi on the scope; the 30 cm CSI ribbon was dropped from the BOM.
 - Lazy susan first guessed at 100 mm / 86 mm spacing, replaced by measurements; pilot holes became 1.5 mm radial slots to absorb measuring error.
