@@ -1,6 +1,6 @@
 # Assembly guide
 
-Orange in each picture = the part(s) added in that step. Renders are schematic: bearings, screws, washers and nuts are simple shapes without threads (light blue = hardware, orange = added in this step), and the cable in step 9 is a rough route. Screw heads and positions follow the SCAD holes; head styles and the lazy susan's own plate thickness are assumptions. All screws are M3 self-tapping unless stated. Nothing has been printed yet, so treat fits as untested.
+Orange in each picture = the part(s) added in that step. Renders are schematic: bearings, screws, washers and nuts are simple shapes without threads (light blue = hardware, orange = added in this step), and the cable in step 9 is a rough route. Screw heads and positions follow the SCAD holes; head styles and the lazy susan's own plate thickness are assumptions. All screws are M3 self-tapping unless stated. Screw lengths follow the README BOM (owner's stock kits).
 
 **You need:** all printed parts and bought parts from the [README](README.md), a 2.5 mm hex or Phillips driver for M3, a 13 mm spanner for the M8 nylocs.
 
@@ -18,7 +18,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 ![step 3](images/steps/step3.png)
 ![step 3 close-up: screw and washer](images/steps/step3_zoom.png)
 - Work upside down: gear plate teeth-side down, susan on top.
-- Screw the susan's top plate to the gear plate, 4 × M3 × **8** (+ washer) into the pilot holes on the X/Y axes. Don't use M3 × 10 here: it pokes through the gear plate.
+- Screw the susan's top plate to the gear plate, 4 × M3 × **6** (+ washer) into the pilot holes on the X/Y axes. Don't use longer screws here: M3 × 10 pokes through the gear plate.
 
 ## 4. Susan onto the base
 ![step 4](images/steps/step4.png)
@@ -29,18 +29,18 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 ## 5. Fork, bracket and worm post
 ![step 5](images/steps/step5.png)
 - Press a 608 bearing into each arm from the outside.
-- Screw both arms, the tilt bracket and the worm post to the gear plate from above (M3 × 10).
+- Screw both arms to the gear plate from above (M3 × 10), then the tilt bracket and worm post (M3 × 8; a × 10 bottoms out in the 6 mm pilot).
 
 ## 6. Tilt drive
 ![step 6](images/steps/step6.png)
-- Screw the tilt motor to the bracket (M3 × 8 + nut), rotated 45° as modelled.
+- Screw the tilt motor to the bracket with 2 × M3 × 6 self-tapping screws into the 2.6 mm pilots (no nut), rotated 45° as modelled.
 - Slide the worm onto the motor shaft, then fit the worm post so its hole catches the worm's tip pin.
 
 ## 7. Cradle and axle
 ![step 7](images/steps/step7.png)
 ![axle stack cross-section](images/axle_stack.png)
 ![step 7 close-up: nyloc nut, washer, bearing and sector bolts](images/steps/step7_zoom.png)
-- Bolt the sector inside the −y cheek (M3 × 20 + nuts).
+- Bolt the sector inside the −y cheek (M3 × 20 button head + washer + nut).
 - Feed the M8 rod through: arm, spacer, cheek, sector, axle tube, cheek, spacer, arm.
 - Tighten the nylocs only until play is gone. The stack clamps the bearing inner races, so the cradle turns with the rod.
 - Check: the wheel meshes with the worm at the tilt limits (±30°) by turning the cradle by hand.

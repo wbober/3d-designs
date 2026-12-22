@@ -21,7 +21,7 @@ Motorised pan-tilt head for Wojciech's Bresser scope. Status: **designed and che
 | Hole diameter | 4 mm | `susan_hole_d` → centre spacing 82.4 mm |
 
 ## 3b. Test-fit feedback (owner)
-- Susan top plate → gear plate: **M3 × 8**, not M3 × 10 (10 mm screws went slightly through). The pilot is 6 mm deep with a 2 mm skin (`gp_t-2`), and the susan plate thickness is still unmeasured; consider a shallower pilot or measuring the plate.
+- Susan top plate → gear plate: M3 × 10 went slightly through on a test fit. Owner chose **M3 × 6** (section 7) over M3 × 8. The pilot is 6 mm deep with a 2 mm skin (`gp_t-2`).
 
 ## 4. Assumptions (not measured yet)
 - Lazy susan total thickness **8 mm** (`susan_t`). 7–9 mm works; outside that the pinion/ring-gear height needs checking.
@@ -48,7 +48,16 @@ Fixed: `base.stl` was exported 30 mm below the bed (z = −30); now on the bed.
 ## 6b. Docs added
 - `ASSEMBLY.md` + `images/steps/step1-9.png` (rendered by `tools/build_steps.sh` from `scad/assembly_steps.scad`, which includes `pan_tilt.scad` unchanged). Hardware (608s, M3 screws/nuts, M8 washers + nylocs, 1/4" camera screw, tripod nut) is drawn schematically in the step renders only, not in `pan_tilt.scad`; screw heights and susan plate thickness are assumptions; step 9 cable is a schematic route. Guide text is unverified against a real build.
 
-## 7. Design history
+## 7. Fasteners (revised 2026-12-16 to the owner's stock)
+All M3 now comes from the owner's two kits: carbon-steel hex socket button head M2–M5 × 8/12/16/20 + nuts + washers, and cross pan-head self-tapping M2–M3 (M3 × 6/8/10/12/14). No SCAD change; screws chosen to fit the existing holes.
+- Susan top plate → gear plate: M3 × 10 was too long (blind pilot is 6 mm, 2 mm skin; with ~1.5 mm plate + washer it would pierce the gear-plate top). Now M3 × 6.
+- Tilt bracket and worm post (4 mm feet): M3 × 10 reached the bottom of the 6 mm pilot. Now M3 × 8.
+- Tilt motor → bracket: BOM said M3 × 8 + nut, but the bracket holes are 2.6 mm pilots. Now M3 × 6 self-tapping, no nut. If it strips in the 3 mm wall, open the holes to 3.4 and use M3 × 8 button head + nut (check the nuts clear the sector first).
+- Unchanged: susan bottom plate, arms, pan motor (M3 × 10 self-tapping); sector bolts (M3 × 20 button head + nut).
+- Assumption: lazy-susan plate steel ~1 mm thick (not measured).
+- Still to buy: M8 rod, nylocs and washers; 1/4"-20 nut and camera screw; 608 bearings.
+
+## 8. Design history
 - Sector hub cut flat 11 mm above the axle (`hub_cut = saddle_z - 1`): the Ø32 hub reached +16 mm and overlapped the cradle saddle (underside +12 mm) by about 346 mm³ at every tilt angle. After the cut: cradle ∩ sector = 0 at −30/0/+30°. Still open: sector ∩ worm shows about 25 mm³ at the wheel's lowest teeth (z ≈ 58–61); likely tolerance or helical-mesh artefact, judge on the first print (backlash 0.15).
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
 - Pi standoffs removed from the base (`pi_in_base = false`) when the owner chose to keep the Pi on the scope; the 30 cm CSI ribbon was dropped from the BOM.

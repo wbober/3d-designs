@@ -62,10 +62,11 @@ PETG, 0.2 mm layers, 4 walls, 30 % infill, no supports. Print `arm` and `spacer`
 | M8 nyloc nut + M8 washer | 2 + 2 | axle ends |
 | 1/4"-20 hex nut | 1 | tripod thread in base |
 | 1/4"-20 x 1/2" camera screw + washer | 1 | scope foot to saddle |
-| M3 x 10 self-tapping screw (+ washer for susan) | 15 | susan bottom plate 4, arms 4, bracket 2, post 1, pan motor 2, (spare 2) |
-| M3 x 8 self-tapping screw (+ washer) | 4 | susan top plate to gear plate (M3 x 10 went through the gear plate on a test fit) |
-| M3 x 8 screw + M3 nut | 2 | tilt motor to bracket |
-| M3 x 20 screw + M3 nut | 2 | worm sector to cheek |
+| M3 x 10 self-tapping pan head | 10 | susan bottom plate to base 4, arms 4, pan motor 2 |
+| M3 x 8 self-tapping pan head | 3 | tilt bracket 2, worm post 1 (4 mm feet; a x10 would bottom out in the 6 mm pilot) |
+| M3 x 6 self-tapping pan head | 6 | susan top plate to gear plate 4 (6 mm blind pilot, 2 mm skin; a x10 pokes through), tilt motor to bracket 2 (2.6 mm pilots in the 3 mm wall, no nut) |
+| M3 x 20 hex socket button head + M3 nut | 2 | worm sector to cheek (8 + 6 mm stack + nut) |
+| M3 washer | 10 | susan screws 8, sector bolts 2 |
 | Raspberry Pi Zero + Camera Module 3 | 1 | already on the scope (digiscoping mount) |
 | 10-way cable, ~50 cm, Dupont ends (or 2x 5-pin extension leads) | 1 | Pi -> both ULN2003 boards in base: 8 GPIO + 5 V + GND |
 | Dupont F-F jumpers, 10 cm | ~6 | power split to the two ULN2003 boards |
@@ -76,11 +77,9 @@ Filament: ~370 g PETG.
 
 ## Assembly
 
-Illustrated step-by-step version: [ASSEMBLY.md](ASSEMBLY.md).
-
 1. **Base:** drop the 1/4"-20 nut into the hex pocket in the centre boss. Tape both ULN2003 boards to the floor.
 2. **Pan motor:** set it on the wing, shaft up, and screw the tabs to the standoffs. Press the pinion onto the shaft and route the cable through the wall hole.
-3. **Gear plate + lazy susan:** with the susan upside down, screw its top plate to the underside of the gear plate (4× M3 × 8, not 10, holes on the X/Y axes).
+3. **Gear plate + lazy susan:** with the susan upside down, screw its top plate to the underside of the gear plate (4× M3, holes on the X/Y axes).
 4. **Susan onto base:** turn the gear plate until its four access holes line up with the bottom-plate holes, then screw down through them into the base posts. Check that it turns freely and the pinion meshes.
 5. **Fork:** fit the 608s into the arms from the outside. Screw the arms, tilt bracket and worm post to the gear plate from above.
 6. **Tilt drive:** screw the tilt motor to the bracket. Slide the worm onto the shaft, then fit the worm post so its hole catches the worm tip pin.

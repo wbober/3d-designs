@@ -40,7 +40,7 @@ module hw_nut() { hw(1) translate([0,0,-base_h+wall+8-5.5]) hexnut(af=11.1, h=5.
 module hw_pan_motor() { hw(2) rotate(pm_ang) translate([pan_cd+m_shaft_off,0,pan_pad_top()+m_body_h])
     for (s=[-1,1]) translate([0,s*m_tab_span/2,0]) rotate([180,0,0]) screw(10); }
 // 3  susan top plate -> gear plate (from below)
-module hw_susan_top() { hw(3) for (a=[0:90:359]) rotate(a) translate([hole_r,0,zp0-1.5]) { screw(8); translate([0,0,-1.9]) washer(d=7,h=0.5); } }
+module hw_susan_top() { hw(3) for (a=[0:90:359]) rotate(a) translate([hole_r,0,zp0-1.5]) { screw(6); translate([0,0,-1.9]) washer(d=7,h=0.5); } }
 // 4  susan bottom plate -> base posts (down through access holes)
 module hw_susan_bot() { hw(4) for (a=[45:90:359]) rotate(a) translate([hole_r,0,1.6+0.5]) rotate([180,0,0]) { screw(10); translate([0,0,-0.5]) washer(d=7,h=0.5); } }
 // 5  608 bearings, arm / bracket / post screws
@@ -48,14 +48,14 @@ module hw_fork() {
   color(c(5,"darkgray")) for (s=[-1,1]) translate([0,s>0?arm_in+arm_t-brg_t-0.4:-(arm_in+arm_t)+0.4,za]) rotate([-90,0,0]) brg608();
   hw(5) {
     for (p=arm_screws()) translate([p[0],p[1],zp+5]) rotate([180,0,0]) screw(10);   // head on the foot
-    for (p=bracket_screws()) translate([p[0],p[1],zp+4]) rotate([180,0,0]) screw(10);
-    for (p=post_screws())    translate([p[0],p[1],zp+4]) rotate([180,0,0]) screw(10);
+    for (p=bracket_screws()) translate([p[0],p[1],zp+4]) rotate([180,0,0]) screw(8);
+    for (p=post_screws())    translate([p[0],p[1],zp+4]) rotate([180,0,0]) screw(8);
   }
 }
-// 6  tilt motor to bracket: M3x8 from the motor side, nut behind the bracket
+// 6  tilt motor to bracket: M3x6 self-tapping from the motor side into the 2.6 mm pilots
 module hw_tilt_motor() { hw(6) translate([brk_x,worm_y,worm_z]) rotate([0,90,0]) rotate(m_rot)
     for (s=[-1,1]) translate([m_shaft_off,s*m_tab_span/2,-1]) rotate([180,0,0]) {
-      screw(8); translate([0,0,-4]) hexnut(h=2.4); } }
+      screw(6); } }
 // 7  sector bolts (M3x20 + nut), M8 washers + nyloc nuts
 module hw_cradle() {
   hw(7) {
