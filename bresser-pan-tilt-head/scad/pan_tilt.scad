@@ -3,7 +3,8 @@
 // Render one part (from the project folder):  openscad -D 'part="base"' -o stl/base.stl scad/pan_tilt.scad
 // All parts:  tools/build_stl.sh
 // part = assembly | base | gear_plate | pinion | arm | cradle | sector | worm
-//        | tilt_bracket | worm_post | spacer | axle_tube | plate_check
+//        | tilt_bracket | worm_post | spacer | axle_tube | gopro_socket | plate_check
+// GoPro preview: -D gopro=true shows the quick-release socket + buckle dummy on the saddle, scope raised
 
 include <BOSL2/std.scad>
 include <BOSL2/gears.scad>
@@ -25,6 +26,37 @@ susan_hole_d    = 4;     // hole diameter on the plate (measured)
 susan_hole_sq   = susan_hole_edge - susan_hole_d;   // centre-to-centre spacing
 susan_slot      = 1.5;   // radial slot length on each pilot hole to absorb measuring error
 susan_screw_d   = 2.6;   // pilot for M3 self-tapping (or 3.2 for wood screws)
+// ---------------------------------------------------
+
+// ---------- GoPro QUICK-RELEASE SOCKET (part="gopro_socket") ----------
+// Female base for a bought GoPro quick-release buckle (the buckle carries the 1/4"-20 nut for the scope).
+// Stack: scope | 1/4" screw | buckle | gopro_socket | saddle. Socket bolts to the saddle slot with
+// 2x M5 x 16 button head (+ washer) from below into M5 nuts dropped into hex pockets from the channel.
+// Buckle slides in along x from the REAR (+x, eyepiece side) and stops at the FRONT (-x, objective side).
+// ALL gp_* buckle dimensions are ASSUMPTIONS (typical GoPro values, not measured). Print a fit test first.
+gopro        = false;  // assembly preview only: socket + buckle dummy on the saddle, scope raised
+gopro_x      = 0;      // socket centre along the saddle slot; range +-(35 - gp_screw_dx/2)
+gp_clr       = 0.25;   // fit clearance per side (width, length)
+gp_clr_z     = 0.3;    // vertical clearance of the flange in its slot (total)
+gp_flange_w  = 31.0;   // ASSUMPTION buckle flange (rail) width, across the flat sides
+gp_flange_t  = 3.0;    // ASSUMPTION buckle flange thickness
+gp_len       = 28.0;   // ASSUMPTION flange length inside the socket, entrance face to end stop
+gp_lip_w     = 3.0;    // ASSUMPTION socket lip overlap on the flange, each side
+gp_lip_t     = 2.5;    // socket lip thickness above the flange
+gp_tooth_h   = 1.2;    // ASSUMPTION latch tooth protrusion beyond the flange edge, each side
+gp_tooth_l   = 4.0;    // ASSUMPTION latch tooth length along the slide
+gp_tooth_x   = 3.0;    // ASSUMPTION entrance face to tooth back face when latched (= catch shoulder length)
+gp_win_slack = 1.0;    // latch window longer than the tooth (x play when latched)
+gp_body_w    = 24.0;   // ASSUMPTION buckle body width above the flange (dummy only)
+gp_body_h    = 10.0;   // ASSUMPTION buckle body height above the flange (dummy only)
+gp_tail      = 8.0;    // ASSUMPTION squeeze arms sticking out of the entrance (dummy only)
+gp_wall      = 4.0;    // socket side wall
+gp_stop_t    = 4.0;    // front end-stop wall
+gp_skin      = 3.0;    // socket material between the saddle and the M5 nut (clamped)
+gp_floor     = 8.5;    // channel floor height = skin + nut pocket; M5 x 16 tip stays below it
+gp_nut_af    = 8.0;    // M5 nut across flats (DIN 934)
+gp_screw_d   = 5.5;    // M5 clearance
+gp_screw_dx  = 16;     // M5 screw spacing along the slot
 // ---------------------------------------------------
 
 // 28BYJ-48
@@ -263,9 +295,79 @@ spacer_len = (arm_in + arm_t - brg_t) - (cheek_in + cheek_t);   // bearing inner
 module spacer()    { difference() { cylinder(d=12, h=spacer_len); translate([0,0,-1]) cylinder(d=8.4, h=spacer_len+2); } }
 module axle_tube() { l = 2*cheek_in - 6; difference() { cylinder(d=12, h=l); translate([0,0,-1]) cylinder(d=8.4, h=l+2); } }
 
+// ================= GoPro QUICK-RELEASE SOCKET (optional, print upright) =================
+// Local frame = print frame: bottom on the bed / saddle at z = 0, slide axis x,
+// +x = open entrance (rear, eyepiece side), -x = end stop (front, objective side).
+// Latch: the buckle's spring arms carry outward teeth. The entrance is flange width + clearance, so the
+// arms flex in, then the teeth spring out into the side windows; their back faces catch on the
+// gp_tooth_x shoulders. Squeeze the buckle's arms to release.
+gp_slot_h = gp_flange_t + gp_clr_z;                  // flange slot height
+gp_in_w   = gp_flange_w + 2*gp_clr;                  // slot width between the side walls
+gp_gap_w  = gp_flange_w - 2*gp_lip_w + 2*gp_clr;     // opening between the lips
+gp_W      = gp_in_w + 2*gp_wall;                     // socket width (y)
+gp_H      = gp_floor + gp_slot_h + gp_lip_t;         // socket height
+gp_xs     = -gp_len/2 - gp_clr;                      // end-stop face
+gp_x0     = gp_xs - gp_stop_t;                       // front outer face
+gp_x1     = gp_len/2;                                // entrance face
+gp_stack_h = gp_floor + gp_clr_z/2 + gp_flange_t + gp_body_h;   // saddle top -> buckle top (scope foot)
+function gp_screws() = [-gp_screw_dx/2, gp_screw_dx/2];
+
+module gopro_socket() {
+  wx1 = gp_x1 - gp_tooth_x;                          // window rear edge = catch shoulder
+  wx0 = wx1 - gp_tooth_l - gp_win_slack;
+  lead = 1.0;                                        // 45 deg lead-in on the entrance side walls
+  difference() {
+    translate([(gp_x0+gp_x1)/2, 0, 0])
+      cuboid([gp_x1-gp_x0, gp_W, gp_H], chamfer=1, except=BOTTOM, anchor=BOTTOM);
+    // flange slot (rails run under the lips)
+    translate([gp_xs, -gp_in_w/2, gp_floor]) cube([gp_x1-gp_xs+1, gp_in_w, gp_slot_h]);
+    // opening between the lips for the buckle body
+    translate([gp_xs, -gp_gap_w/2, gp_floor]) cube([gp_x1-gp_xs+1, gp_gap_w, gp_H]);
+    // latch windows through both side walls (roof = 5 mm bridge)
+    for (s=[-1,1]) translate([wx0, s>0 ? gp_in_w/2-eps : -gp_W/2-1, gp_floor])
+      cube([wx1-wx0, gp_wall+1+eps, gp_slot_h]);
+    // entrance lead-in (vertical 45 deg chamfers on the side walls, flange level only)
+    for (s=[-1,1]) translate([0, 0, gp_floor]) linear_extrude(gp_slot_h)
+      polygon([[gp_x1-lead, s*gp_in_w/2], [gp_x1+eps, s*(gp_in_w/2+lead+eps)], [gp_x1+eps, s*gp_in_w/2]]);
+    // M5 nut pockets (open to the channel floor) + clearance holes to the bottom
+    for (dx=gp_screws()) translate([dx, 0, 0]) {
+      translate([0,0,gp_skin]) rotate(30) cylinder(d=(gp_nut_af+0.3)/cos(30), h=gp_H, $fn=6);
+      translate([0,0,-1]) cylinder(d=gp_screw_d, h=gp_skin+2, $fn=32);
+    }
+  }
+}
+
+// typical buckle dummy (preview + collision checks only), same frame as gopro_socket(), latched
+module gopro_buckle_dummy() {
+  z0 = gp_floor + gp_clr_z/2;
+  color("dimgray") {
+    translate([-gp_len/2, -gp_flange_w/2, z0]) cube([gp_len+gp_tail, gp_flange_w, gp_flange_t]);
+    translate([-gp_len/2, -gp_body_w/2, z0+gp_flange_t-eps]) cube([gp_len+gp_tail, gp_body_w, gp_body_h]);
+    for (s=[-1,1]) translate([gp_x1-gp_tooth_x-gp_tooth_l, s>0 ? gp_flange_w/2-eps : -gp_flange_w/2-gp_tooth_h, z0])
+      cube([gp_tooth_l, gp_tooth_h+eps, gp_flange_t]);
+  }
+}
+
+// socket + buckle + M5 hardware placed on the saddle (cradle frame, tilt 0)
+module gopro_on_saddle(with_buckle=true) {
+  translate([gopro_x, 0, za+saddle_z+saddle_t]) {
+    color("orange") gopro_socket();
+    if (with_buckle) gopro_buckle_dummy();
+  }
+  gopro_hardware();
+}
+module gopro_hardware() {
+  color("lightsteelblue") for (dx=gp_screws()) translate([gopro_x+dx, 0, 0]) {
+    translate([0,0,za+saddle_z-1-2.75]) cylinder(d=9.5, h=2.75);                     // M5 button head
+    translate([0,0,za+saddle_z-1]) cylinder(d=10, h=1);                              // M5 washer
+    translate([0,0,za+saddle_z-1]) cylinder(d=5, h=16);                              // M5 x 16 shank (tip 7 mm above the saddle)
+    translate([0,0,za+saddle_z+saddle_t+gp_skin]) rotate(30) cylinder(d=gp_nut_af/cos(30), h=4, $fn=6); // M5 nut
+  }
+}
+
 // ================= ASSEMBLY =================
-module scope_dummy() {
-  color("dimgray", 0.6) translate([0,0,za+saddle_z+saddle_t+38]) rotate([0,90,0]) {
+module scope_dummy(dz=0) {
+  color("dimgray", 0.6) translate([0,0,za+saddle_z+saddle_t+38+dz]) rotate([0,90,0]) {
     translate([0,0,-150]) cylinder(d=70, h=230);
     translate([0,0,80]) cylinder(d=40, h=70);
   }
@@ -282,7 +384,10 @@ module pan_group() {
   color("teal") worm_post();
   color("seagreen") worm_part();
   tilt_motor_placed();
-  translate([0,0,za]) rotate(tilt_view*[0,1,0]) translate([0,0,-za]) { tilt_group(); scope_dummy(); }
+  translate([0,0,za]) rotate(tilt_view*[0,1,0]) translate([0,0,-za]) {
+    tilt_group();
+    if (gopro) { gopro_on_saddle(); scope_dummy(gp_stack_h); } else scope_dummy();
+  }
 }
 module assembly() {
   color("lightgray") base();
@@ -308,3 +413,5 @@ else if (part=="tilt_bracket") translate([0,0,-zp]) tilt_bracket();
 else if (part=="worm_post") translate([0,0,-zp]) worm_post();
 else if (part=="spacer") spacer();
 else if (part=="axle_tube") axle_tube();
+else if (part=="gopro_socket") gopro_socket();                               // upright, bottom on the bed
+else if (part=="gopro_preview") { color("teal") cradle(); gopro_on_saddle(); }  // preview: socket + buckle + M5 on the cradle

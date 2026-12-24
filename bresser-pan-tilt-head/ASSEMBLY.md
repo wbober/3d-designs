@@ -50,6 +50,16 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 - Fix the scope's foot with the 1/4" screw + washer through the saddle slot.
 - Slide it until the scope balances front to back, then tighten.
 
+## 8b. Optional: GoPro quick-release socket
+![GoPro socket](images/gopro_socket.png)
+![GoPro socket and buckle on the saddle](images/gopro_on_saddle.png)
+Use this instead of step 8 to click the scope on and off. The stack is scope | 1/4" screw | bought GoPro buckle | printed `gopro_socket` | saddle.
+- Drop two M5 nuts into the hex pockets in the socket's channel floor.
+- Set the socket on the saddle with its open end towards the eyepiece (+x, rear) and its closed end stop towards the objective. Put 2 × M5 × 16 button head + washer up through the slot into the nuts and tighten gently.
+- Screw the buckle onto the scope foot with the 1/4" camera screw. Slide it in from the rear until the latch teeth click into the side windows. To release, squeeze the buckle's arms and pull it back.
+- To balance, loosen the M5s and slide the socket along the slot (centre range ±27 mm), then tighten.
+- Check: tilt to ±30° by hand. Nothing should touch.
+
 ## 9. Cables
 ![step 9](images/steps/step9.png)
 - Tilt motor cable: down through the gear plate's centre hole into the base.

@@ -57,6 +57,33 @@ All M3 now comes from the owner's two kits: carbon-steel hex socket button head 
 - Assumption: lazy-susan plate steel ~1 mm thick (not measured).
 - Still to buy: M8 rod, nylocs and washers; 1/4"-20 nut and camera screw; 608 bearings.
 
+## 7b. GoPro quick-release socket (added 2026-12-24, optional, not printed yet)
+Owner's request: click the scope on and off. Stack top to bottom: scope | 1/4" screw | bought GoPro quick-release buckle with a 1/4"-20 nut (owner has one) | printed `gopro_socket` | saddle. The existing parts and STLs are unchanged.
+- **Part:** `part="gopro_socket"` → `stl/gopro_socket.stl`, 40 × 32 × 14 mm (W × L × H), ~9 g. Preview with `-D gopro=true` (assembly: socket + buckle dummy, scope raised by `gp_stack_h` = 21.65 mm) or `part="gopro_preview"` (cradle + socket + buckle + M5 hardware). The default assembly is unchanged (`gopro = false`).
+- **Orientation:** slides along x. Open entrance at the rear (+x, eyepiece side), end stop at the front (−x, objective side), so the buckle goes in from where the user stands.
+- **Latch:** works like a GoPro base. The entrance is flange width + clearance. The buckle's spring arms flex in on entry, then their outward teeth spring into through-windows in both side walls; the tooth back faces catch on 3 mm shoulders (`gp_tooth_x`). The 4 mm front wall is the end stop. Squeeze the buckle's arms to release. There's a 1 mm 45° lead-in on the entrance side walls.
+- **Fixing:** 2 × M5 × 16 hex socket button head + washer, from below through the saddle slot into M5 nuts dropped into hex pockets from the channel floor. 3 mm of socket material is clamped between the nut and the saddle. Screw spacing is 16 mm (`gp_screw_dx`), so the socket still slides along the slot to balance: socket centre `gopro_x` = ±27 mm. Stack: 8 mm saddle + 1 mm washer → the tip ends 7 mm above the saddle, flush with the nut top, 1.5 mm below the channel floor (8.5 mm). Without the washer the tip is at 8 mm, still below the floor. M5 × 12 doesn't reach the nut; M5 × 20 pokes into the channel. M5 was chosen over M6 because it is in the owner's kit and the 6.6 slot fits it.
+- **Supports:** the owner allowed supports for this part (overrides the repo rule for this part only). The design avoids them anyway: it prints upright as exported. `check_stl.py`: `32x40x14 mm, ~9 g -> CHECK: unsupported 195.2 mm2 @ z=11.9`. The flag is the two rail lips (2.75 mm horizontal cantilever over the flange slot, 28 mm long) plus the 5 mm bridges over the latch windows. These are accepted. If the lip undersides droop and the buckle binds, use supports for the lips or raise `gp_clr_z`.
+- **Collision check** (scratch `intersection()`, trimesh volume): socket + buckle dummy + M5 hardware + raised scope dummy against both arms, tilt bracket, worm post, worm and tilt motor, at tilt −30/0/+30 × `gopro_x` = −27/0/+27 (screws at the slot ends, x = ±35). Result: empty in all 9 cases. M5 heads/washers/shanks + socket against the cradle, sector, M8 rod and axle tube at `gopro_x` = ±27: 0 mm³ (face contact only). Socket ∩ buckle dummy: empty. A positive control (a worm post moved into the socket) gave 142 mm³, so the check does detect overlaps.
+
+**Assumed GoPro buckle dimensions (ASSUMPTIONS, typical values, nothing measured)**; all are parameters at the top of `scad/pan_tilt.scad`:
+| Parameter | Value | What |
+|---|---|---|
+| `gp_flange_w` | 31.0 | buckle flange (rail) width |
+| `gp_flange_t` | 3.0 | flange thickness |
+| `gp_len` | 28.0 | flange length inside the socket (entrance → stop) |
+| `gp_lip_w` | 3.0 | socket lip overlap on the flange, each side (→ 25.5 opening for the buckle body) |
+| `gp_tooth_h` | 1.2 | latch tooth protrusion beyond the flange edge |
+| `gp_tooth_l` | 4.0 | tooth length along the slide (window = 5.0 with `gp_win_slack`) |
+| `gp_tooth_x` | 3.0 | entrance face → tooth back face when latched (catch shoulder) |
+| `gp_body_w` / `gp_body_h` / `gp_tail` | 24 / 10 / 8 | buckle body above the flange, arms sticking out (dummy and scope height only) |
+| `gp_clr` / `gp_clr_z` | 0.25 per side / 0.3 total | fit clearances (design choice, untested) |
+
+**Open items (GoPro socket):**
+1. Measure the owner's buckle (flange width and thickness, tooth position and protrusion, overall height) and update the `gp_*` values.
+2. Print a fit test first (PLA is fine; it's ~9 g): check the slide fit, the click, release, and wobble. Tune `gp_clr`, `gp_clr_z`, `gp_tooth_x`.
+3. The scope sits ~21.7 mm higher than with the plain screw (assumed buckle height), so the centre of gravity rises above the tilt axle. Check that the tilt motor still holds and drives it (the worm is self-locking).
+
 ## 8. Design history
 - Sector hub cut flat 11 mm above the axle (`hub_cut = saddle_z - 1`): the Ø32 hub reached +16 mm and overlapped the cradle saddle (underside +12 mm) by about 346 mm³ at every tilt angle. After the cut: cradle ∩ sector = 0 at −30/0/+30°. Still open: sector ∩ worm shows about 25 mm³ at the wheel's lowest teeth (z ≈ 58–61); likely tolerance or helical-mesh artefact, judge on the first print (backlash 0.15).
 - Tilt wheel went from 30T to 60T (slower, finer, self-locking).
