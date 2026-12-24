@@ -65,9 +65,9 @@ Owner's request: click the scope on and off. Stack top to bottom: scope | 1/4" s
 - **Part:** 40 × 37 × 12 mm, ~6 g, plate floor 5 mm.
 - **Fixing:** 2 × M5 × 16 button head, heads flush in 10 × 3 mm counterbores in the floor (16 mm apart on the centreline, ridge interrupted there), down through the saddle slot; M5 washer + nut under the saddle. Stack 2 skin + 8 saddle + 1 washer + 4 nut = 15. Socket slides ±27 mm along the slot for balance (`gopro_x`). Owner asked why the v1 captive nuts went: moved under the saddle to keep the floor thin; captive nuts in underside pockets with M5 × 12 from below are offered as an alternative.
 - **Supports:** allowed for this part. `check_stl.py`: `40x37x12 mm, ~6 g -> CHECK: unsupported 119.7 mm2 @ z=10.1` = the 3 mm lip undersides. Prints upright; add supports under the lips if they droop.
-- **Collision check:** being re-run for v2 (socket + buckle dummy + M5 hardware + raised scope against fork/drive at tilt −30/0/+30 × `gopro_x` −27/0/+27, and hardware against cradle/sector/axle tube). Not yet confirmed.
+- **Collision check (v2):** socket + buckle dummy + M5 hardware + raised scope against fork/drive at tilt −30/0/+30 × `gopro_x` −27/0/+27: 0 mm³ in all 9 cases. M5 hardware against cradle/sector/axle tube envelope at `gopro_x` −27/0/+27: 0 mm³.
 
-**Open items (GoPro socket):** fit test print (slide, click, release, wobble; tune `gp_fit`); confirm the v2 collision check; check tilt motor holds the raised scope (~17 mm higher with an assumed 10 mm buckle body).
+**Open items (GoPro socket):** fit test print (slide, click, release, wobble; tune `gp_fit`); check tilt motor holds the raised scope (~17 mm higher with an assumed 10 mm buckle body).
 
 ## 8. Design history
 - Sector hub cut flat 11 mm above the axle (`hub_cut = saddle_z - 1`): the Ø32 hub reached +16 mm and overlapped the cradle saddle (underside +12 mm) by about 346 mm³ at every tilt angle. After the cut: cradle ∩ sector = 0 at −30/0/+30°. Still open: sector ∩ worm shows about 25 mm³ at the wheel's lowest teeth (z ≈ 58–61); likely tolerance or helical-mesh artefact, judge on the first print (backlash 0.15).
