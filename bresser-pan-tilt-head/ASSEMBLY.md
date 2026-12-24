@@ -55,7 +55,7 @@ Orange in each picture = the part(s) added in that step. Renders are schematic: 
 ![GoPro socket and buckle on the saddle](images/gopro_on_saddle.png)
 Use this instead of step 8 to click the scope on and off. The stack is scope | 1/4" screw | bought GoPro buckle | printed `gopro_socket` | saddle.
 - Set the socket on the saddle with its rails along the scope. It is open at both ends, so the buckle can go in from either end.
-- Drop 2 × M5 × 16 button head screws into the counterbores (heads sit flush below the floor), down through the slot. Under the saddle: M5 washer + nut on each. Tighten gently.
+- Drop 2 × M5 × 16 hex bolts into the hex pockets (heads sit just below the floor and can't turn), down through the slot. Under the saddle: M5 washer + nut on each. Tighten the nuts with an 8 mm spanner, gently.
 - Screw the buckle onto the scope foot with the 1/4" screw, then slide the buckle in until its arms click over the rail ends. Squeeze the arms to release.
 - To balance, loosen the M5s and slide the socket along the slot (centre range ±27 mm), then tighten.
 - Check: tilt to ±30° by hand. Nothing should touch.

@@ -71,7 +71,7 @@ PETG, 0.2 mm layers, 4 walls, 30 % infill, no supports. Print `arm` and `spacer`
 | M3 x 20 hex socket button head + M3 nut | 2 | worm sector to cheek (8 + 6 mm stack + nut) |
 | M3 washer | 10 | susan screws 8, sector bolts 2 |
 | GoPro quick-release buckle with 1/4"-20 nut (optional, owner has one) | 1 | scope to `gopro_socket` |
-| M5 x 16 hex socket button head + M5 washer + M5 nut (optional) | 2 + 2 + 2 | `gopro_socket` to saddle slot: heads flush in the socket floor's counterbores, washer + nut under the saddle |
+| M5 x 16 hex bolt head (ISO 4017) + M5 washer + M5 nut (optional) | 2 + 2 + 2 | `gopro_socket` to saddle slot: heads in hex pockets in the socket floor (can't spin), washer + nut under the saddle, 8 mm spanner |
 | Raspberry Pi Zero + Camera Module 3 | 1 | already on the scope (digiscoping mount) |
 | 10-way cable, ~50 cm, Dupont ends (or 2x 5-pin extension leads) | 1 | Pi -> both ULN2003 boards in base: 8 GPIO + 5 V + GND |
 | Dupont F-F jumpers, 10 cm | ~6 | power split to the two ULN2003 boards |
@@ -90,7 +90,7 @@ Filament: ~370 g PETG (+ ~6 g for the optional gopro_socket).
 6. **Tilt drive:** screw the tilt motor to the bracket. Slide the worm onto the shaft, then fit the worm post so its hole catches the worm tip pin.
 7. **Cradle:** bolt the sector inside the −y cheek (M3 × 20 + nuts). Feed the M8 rod through arm, spacer, cheek, sector, axle tube, cheek, spacer, arm. Tighten the nylocs only until play is gone; the stack clamps the bearing inner races, so the cradle turns with the rod.
 8. **Scope:** fix the scope's foot with the 1/4" screw through the saddle slot. Slide it until it balances front to back, then tighten.
-   *Optional GoPro quick release:* instead, bolt `gopro_socket` to the slot (2× M5 × 16 down through its counterbores and the slot, washer + nut under the saddle). Screw the buckle to the scope foot, then slide it in from either end until it clicks. See [ASSEMBLY.md](ASSEMBLY.md#8b-optional-gopro-quick-release-socket).
+   *Optional GoPro quick release:* instead, bolt `gopro_socket` to the slot (2× M5 × 16 hex bolts down through its hex pockets and the slot, washer + nut under the saddle). Screw the buckle to the scope foot, then slide it in from either end until it clicks. See [ASSEMBLY.md](ASSEMBLY.md#8b-optional-gopro-quick-release-socket).
 9. **Cables:** run the tilt motor cable down through the gear plate's centre hole into the base. Run the 10-way bundle from the Pi on the scope along the -y cheek, leave a ~5 cm slack loop at the tilt axle, then down through the centre hole to the drivers. Feed 5 V into the base and up the bundle to the Pi, so only one cable leaves the head.
 
 ![worm section at -30/0/+30°](images/tilt_worm_section.png)

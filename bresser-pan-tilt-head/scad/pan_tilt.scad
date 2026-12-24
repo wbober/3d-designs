@@ -35,8 +35,8 @@ susan_screw_d   = 2.6;   // pilot for M3 self-tapping (or 3.2 for wood screws)
 // The buckle stops and latches with its spring arms hooking the rail ends (shaped by gp_backlash / gp_ease).
 // Channel numbers: Jay Abbott 2014 (github.com/j-h-a/go-pro-mounts), community values caliper-fitted to a
 // genuine GoPro buckle. Not measured on the owner's buckle: ASSUMPTIONS until a print confirms the fit.
-// Mount: 2x M5 x 16 button head, heads sunk flush in the plate floor, through the saddle slot,
-// M5 washer + nut under the saddle.
+// Mount: 2x M5 x 16 hex bolt head (ISO 4017, owner's screws), heads in hex pockets in the plate floor
+// (pocket stops the head turning), through the saddle slot, M5 washer + nut under the saddle (8 mm spanner).
 gopro        = false;  // assembly preview only: socket + buckle dummy on the saddle, scope raised
 gopro_x      = 0;      // socket centre along the saddle slot; range +-(35 - gp_screw_dx/2)
 gp_fit       = 0.2;    // clearance added to channel width and height (try 0.0-0.4)
@@ -53,9 +53,10 @@ gp_guide_w   = 3.5;    // ASSUMPTION (Abbott) centre guide ridge width
 gp_guide_h   = 2.0;    // ASSUMPTION (Abbott) centre guide ridge height
 gp_guide_l   = 34;     // ASSUMPTION (Abbott) centre guide ridge length
 gp_plate_l   = 40;     // plate length along the slide (>= gp_guide_l)
-gp_base_t    = 5.0;    // plate floor: 3 mm counterbore for the M5 button head + 2 mm clamped skin
-gp_cb_d      = 10.0;   // counterbore for M5 button head (head 9.5)
-gp_cb_h      = 3.0;    // counterbore depth (head 2.75, sits flush below the floor)
+gp_base_t    = 5.5;    // plate floor: 3.7 mm hex pocket for the M5 head + 1.8 mm clamped skin
+gp_hex_af    = 8.0;    // M5 hex head across flats (ISO 4017)
+gp_hex_fit   = 0.3;    // pocket clearance on the flats (head must drop in but not spin)
+gp_cb_h      = 3.7;    // pocket depth (head 3.5 ASSUMPTION ISO 4017, sits 0.2 below the floor)
 gp_screw_d   = 5.5;    // M5 clearance
 gp_screw_dx  = 16;     // M5 screw spacing along the slot
 gp_body_h    = 10.0;   // ASSUMPTION buckle height above its tongue (dummy + raised scope only)
@@ -326,10 +327,10 @@ module gopro_socket() {
       }
       translate([0,0,gp_base_t-eps]) cuboid([gp_guide_l, gp_guide_w, gp_guide_h+eps], chamfer=0.5, edges=TOP, anchor=BOTTOM); // centre guide
     }
-    // M5: counterbore from the top (head flush below the floor), clearance through
+    // M5: hex pocket from the top (head below the floor, can't spin), clearance through
     for (dx=gp_screws()) translate([dx,0,0]) {
       translate([0,0,-1]) cylinder(d=gp_screw_d, h=gp_H+2, $fn=32);
-      translate([0,0,gp_base_t-gp_cb_h]) cylinder(d=gp_cb_d, h=gp_H, $fn=48);
+      translate([0,0,gp_base_t-gp_cb_h]) rotate(30) cylinder(d=(gp_hex_af+gp_hex_fit)/cos(30), h=gp_H, $fn=6);
     }
   }
 }
@@ -357,7 +358,7 @@ module gopro_on_saddle(with_buckle=true) {
 module gopro_hardware() {
   zt = za+saddle_z+saddle_t;                                                         // saddle top
   color("lightsteelblue") for (dx=gp_screws()) translate([gopro_x+dx, 0, 0]) {
-    translate([0,0,zt+gp_base_t-gp_cb_h]) cylinder(d=9.5, h=2.75);                   // M5 button head, in the counterbore
+    translate([0,0,zt+gp_base_t-gp_cb_h]) rotate(30) cylinder(d=gp_hex_af/cos(30), h=3.5, $fn=6); // M5 hex head, in the pocket
     translate([0,0,zt+gp_base_t-gp_cb_h-16]) cylinder(d=5, h=16);                    // M5 x 16 shank
     translate([0,0,za+saddle_z-1]) cylinder(d=10, h=1);                              // M5 washer under the saddle
     translate([0,0,za+saddle_z-1-4]) rotate(30) cylinder(d=8/cos(30), h=4, $fn=6);   // M5 nut
